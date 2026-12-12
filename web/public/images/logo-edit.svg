@@ -23,169 +23,108 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.4142136"
-     inkscape:cx="301.22749"
-     inkscape:cy="539.87603"
-     inkscape:window-width="1492"
+     showborder="false"
+     inkscape:zoom="0.78992994"
+     inkscape:cx="449.40695"
+     inkscape:cy="400.66845"
+     inkscape:window-width="1536"
      inkscape:window-height="836"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer2" />
+     inkscape:current-layer="g8" />
   <defs
-     id="defs1" />
+     id="defs1">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="-39.941259 : 55.757181 : 1"
+       inkscape:vp_y="0 : 1069.9754 : 0"
+       inkscape:vp_z="263.73005 : 55.757181 : 1"
+       inkscape:persp3d-origin="111.8944 : 18.30804 : 1"
+       id="perspective3" />
+  </defs>
   <g
+     inkscape:label="BODY"
      inkscape:groupmode="layer"
-     id="layer1"
-     inkscape:label="Logo"
-     transform="translate(24.341666,-17.991667)"
-     inkscape:export-filename="logotype.svg"
-     inkscape:export-xdpi="96"
-     inkscape:export-ydpi="96">
-    <rect
-       style="display:inline;fill:#7c8ef4;fill-opacity:1;stroke-width:0.264583;stroke-dasharray:none;paint-order:stroke fill markers;stroke:none;stroke-opacity:0.19092499"
-       id="rect1"
-       width="32.154751"
-       height="39.858494"
-       x="79.164909"
-       y="81.680733"
-       inkscape:label="Lilás" />
-    <rect
-       style="display:inline;fill:#82eeb4;fill-opacity:1;stroke-width:0.264583;stroke-dasharray:none;paint-order:stroke fill markers"
-       id="rect1-1"
-       width="32.154751"
-       height="39.858494"
-       x="111.02236"
-       y="81.540573"
-       inkscape:label="verde" />
-    <rect
-       style="display:inline;fill:#ee82af;fill-opacity:1;stroke-width:0.264583;stroke-dasharray:none;paint-order:stroke fill markers"
-       id="rect1-1-4"
-       width="32.154751"
-       height="39.858494"
-       x="142.668"
-       y="81.566231"
-       inkscape:label="Vermelho" />
-    <rect
-       style="display:inline;fill:#56e4e8;fill-opacity:1;stroke-width:0.264583;stroke-dasharray:none;paint-order:stroke fill markers"
-       id="rect1-1-4-2"
-       width="32.154751"
-       height="39.858494"
-       x="110.61348"
-       y="121.39427"
-       inkscape:label="Azul" />
-    <rect
-       style="display:inline;fill:#efa3f6;fill-opacity:1;stroke-width:0.264583;stroke-dasharray:none;paint-order:stroke fill markers"
-       id="rect1-1-4-2-5"
-       width="32.154751"
-       height="39.858494"
-       x="142.70348"
-       y="121.42107"
-       inkscape:label="Aamarelo" />
-    <text
-       xml:space="preserve"
-       style="font-size:22.5778px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="82.282295"
-       y="105.70097"
-       id="text1"
-       inkscape:label="br"><tspan
-         sodipodi:role="line"
-         id="tspan1"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22.5778px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="82.282295"
-         y="105.70097">br</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-size:22.5778px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="113.41824"
-       y="111.61217"
-       id="text1-1"
-       inkscape:label="ev"><tspan
-         sodipodi:role="line"
-         id="tspan1-9"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22.5778px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="113.41824"
-         y="111.61217">ev</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-size:22.5778px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="144.68434"
-       y="104.58898"
-       id="text1-1-6"
-       inkscape:label="is"><tspan
-         sodipodi:role="line"
-         id="tspan1-9-1"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22.5778px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="144.68434"
-         y="104.58898">is</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-size:22.5778px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="114.05595"
-       y="151.25917"
-       id="text1-1-6-5"
-       inkscape:label="wa"><tspan
-         sodipodi:role="line"
-         id="tspan1-9-1-5"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22.5778px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="114.05595"
-         y="151.25917">wa</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-size:22.5778px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="146.04794"
-       y="145.46265"
-       id="text1-1-6-5-7"
-       inkscape:label="ll"><tspan
-         sodipodi:role="line"
-         id="tspan1-9-1-5-4"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22.5778px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="146.04794"
-         y="145.46265">ll</tspan></text>
-  </g>
-  <g
-     inkscape:groupmode="layer"
-     id="layer2"
-     inkscape:label="Icon">
-    <rect
-       style="display:inline;fill:#7c8ef4;fill-opacity:1;stroke:none;stroke-width:0.212593;stroke-dasharray:none;stroke-opacity:0.190925;paint-order:stroke fill markers"
-       id="rect1-2"
-       width="32.154751"
-       height="25.733299"
-       x="55.827084"
-       y="126.7354"
-       inkscape:label="Lilás" />
-    <rect
-       style="display:inline;fill:#56e4e8;fill-opacity:1;stroke-width:0.160506;stroke-dasharray:none;paint-order:stroke fill markers"
-       id="rect1-1-4-2-8"
-       width="21.358051"
-       height="22.083456"
-       x="66.635696"
-       y="144.37097"
-       inkscape:label="Azul" />
-    <text
-       xml:space="preserve"
-       style="font-size:12.7px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="69.770226"
-       y="157.60722"
-       id="text1-1-6-5-6"
-       inkscape:label="wa"><tspan
-         sodipodi:role="line"
-         id="tspan1-9-1-5-0"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="69.770226"
-         y="157.60722">wa</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-size:12.7px;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-       x="58.594177"
-       y="139.52364"
-       id="text1-3"
-       inkscape:label="br"><tspan
-         sodipodi:role="line"
-         id="tspan1-5"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;font-family:'Hack Nerd Font Mono';-inkscape-font-specification:'Hack Nerd Font Mono';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
-         x="58.594177"
-         y="139.52364">br</tspan></text>
+     id="layer1">
+    <g
+       id="g8"
+       transform="translate(-19.541764,17.319052)"
+       inkscape:export-filename="logo.svg"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96">
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;font-family:'Noto Sans NKo';-inkscape-font-specification:'Noto Sans NKo';writing-mode:lr-tb;direction:ltr;fill:#29e69e;fill-opacity:1;stroke-width:0.264583;stroke-opacity:0.190925;paint-order:stroke fill markers"
+         x="132.36925"
+         y="78.260078"
+         id="text1"><tspan
+           sodipodi:role="line"
+           id="tspan1"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Noto Sans Gujarati UI';-inkscape-font-specification:'Noto Sans Gujarati UI Bold';fill:#29e69e;fill-opacity:1;stroke-width:0.264583"
+           x="132.36925"
+           y="78.260078">BrevisWall</tspan></text>
+      <path
+         sodipodi:type="star"
+         style="fill:#29e69e;fill-opacity:1;stroke-width:0.264583;stroke-opacity:0.190925;paint-order:stroke fill markers"
+         id="path2"
+         inkscape:flatsided="true"
+         sodipodi:sides="7"
+         sodipodi:cx="83.960526"
+         sodipodi:cy="78.513161"
+         sodipodi:r1="11.870492"
+         sodipodi:r2="6.0295973"
+         sodipodi:arg1="-0.49934673"
+         sodipodi:arg2="-0.050547779"
+         inkscape:rounded="0"
+         inkscape:randomized="0"
+         d="m 94.381578,72.82895 0.520462,10.28767 -7.718721,6.821171 -10.145551,-1.781808 -4.932573,-9.043051 3.994733,-9.49469 9.913923,-2.796635 z"
+         inkscape:transform-center-x="-0.0028247819"
+         inkscape:transform-center-y="-0.17781004"
+         transform="matrix(0.15674199,0,0,0.15674199,115.00232,58.192556)" />
+      <path
+         sodipodi:type="star"
+         style="fill:#29e69e;fill-opacity:1;stroke-width:0.264583;stroke-opacity:0.190925;paint-order:stroke fill markers"
+         id="path2-9"
+         inkscape:flatsided="true"
+         sodipodi:sides="7"
+         sodipodi:cx="83.960526"
+         sodipodi:cy="78.513161"
+         sodipodi:r1="11.870492"
+         sodipodi:r2="6.0295973"
+         sodipodi:arg1="-0.49934673"
+         sodipodi:arg2="-0.050547779"
+         inkscape:rounded="0"
+         inkscape:randomized="0"
+         d="m 94.381578,72.82895 0.520462,10.28767 -7.718721,6.821171 -10.145551,-1.781808 -4.932573,-9.043051 3.994733,-9.49469 9.913923,-2.796635 z"
+         inkscape:transform-center-x="-0.0024972564"
+         inkscape:transform-center-y="-0.15681969"
+         transform="matrix(0.13823787,0,0,0.13823787,111.94769,61.950552)" />
+      <path
+         sodipodi:type="star"
+         style="fill:#29e69e;fill-opacity:1;stroke-width:0.264583;stroke-opacity:0.190925;paint-order:stroke fill markers"
+         id="path2-5"
+         inkscape:flatsided="true"
+         sodipodi:sides="8"
+         sodipodi:cx="83.960526"
+         sodipodi:cy="78.513161"
+         sodipodi:r1="11.870492"
+         sodipodi:r2="6.0295973"
+         sodipodi:arg1="-0.49934673"
+         sodipodi:arg2="-0.10664765"
+         inkscape:rounded="0"
+         inkscape:randomized="0"
+         d="m 94.381578,72.82895 0.967088,9.033664 -5.70393,7.071599 -9.033663,0.967088 -7.0716,-5.70393 -0.967088,-9.033663 5.70393,-7.0716 9.033664,-0.967088 z"
+         inkscape:transform-center-x="-0.0023426636"
+         inkscape:transform-center-y="-0.14753178"
+         transform="matrix(0.13005125,0,0,0.13005125,116.31254,65.628298)" />
+      <rect
+         style="fill:#29e69e;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none;stroke-opacity:0.190925;paint-order:stroke fill markers"
+         id="rect3"
+         width="70.934212"
+         height="1.6578919"
+         x="123.86842"
+         y="80.644737" />
+    </g>
   </g>
 </svg>
