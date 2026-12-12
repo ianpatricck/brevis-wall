@@ -1,34 +1,19 @@
 services:
-  api:
+  breviswall:
     build:
       context: .
-      dockerfile: docker/api/Dockerfile
-    container_name: "breviswall-api"
-    # restart: always
+    container_name: "breviswall"
+    restart: always
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
-      # - ./api:/app
       - caddy_data:/data
       - caddy_config:/config
     environment:
         - SERVER_NAME=localhost
     tty: true
-    networks:
-      - breviswall-network
-
-  web:
-    build:
-      context: .
-      dockerfile: docker/web/Dockerfile
-    container_name: "breviswall-web"
-    ports:
-      - "3000:80"
-    depends_on:
-      - api
-    restart: unless-stopped
     networks:
       - breviswall-network
 
