@@ -55,6 +55,20 @@ class CommentRepository
         return [];
     }
 
+    public function findAll(): array
+    {
+        $query = <<< 'SQL'
+            SELECT
+                id,
+                body,
+                task AS task_id
+            FROM comments
+        SQL;
+
+        $comments = $this->dao->fetchMany($query);
+        return $comments;
+    }
+
     public function create(CreateCommentDTO $dto): void
     {
         $query = 'INSERT INTO comments (body, task) VALUES (?, ?)';

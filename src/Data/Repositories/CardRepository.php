@@ -55,6 +55,21 @@ class CardRepository
         return [];
     }
 
+    public function findAll(): array
+    {
+        $query = <<< 'SQL'
+            SELECT
+                id,
+                name,
+                hex_bgcolor,
+                board AS board_id
+            FROM cards
+        SQL;
+
+        $cards = $this->dao->fetchMany($query);
+        return $cards;
+    }
+
     public function create(CreateCardDTO $dto): void
     {
         $query = 'INSERT INTO cards (name, hex_bgcolor, board) VALUES (?, ?, ?)';

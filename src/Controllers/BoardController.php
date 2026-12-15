@@ -11,6 +11,7 @@ use App\DTO\CreateBoardDTO;
 use App\DTO\UpdateBoardDTO;
 use App\Usecases\Board\CreateBoardUsecase;
 use App\Usecases\Board\DeleteBoardUsecase;
+use App\Usecases\Board\FindAllBoardUseCase;
 use App\Usecases\Board\FindBoardUsecase;
 use App\Usecases\Board\FindManyBoardUsecase;
 use App\Usecases\Board\UpdateBoardUsecase;
@@ -25,6 +26,7 @@ class BoardController
         private CreateBoardUsecase $createBoardUsecase,
         private UpdateBoardUsecase $updateBoardUsecase,
         private FindManyBoardUsecase $findManyBoardUsecase,
+        private FindAllBoardUseCase $findAllBoardUsecase,
         private DeleteBoardUsecase $deleteBoardUsecase,
         private FindBoardUsecase $findBoardUsecase,
     ) {}
@@ -85,6 +87,46 @@ class BoardController
             }
 
             $response->getBody()->write(json_encode($boardsResponse));
+            return $response->withStatus(200);
+        } catch (Exception $exception) {
+            $response->getBody()->write(
+                json_encode([
+                    'message' => $exception->getMessage()
+                ])
+            );
+
+            return $response->withStatus($exception->getCode());
+        }
+    }
+
+    /*
+     * Método que retorna vários quadros por um limite definido ou sem nenhum
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * return Response
+     */
+
+    #[OA\Get(
+        path: '/api/boards/details',
+        tags: ['Board'],
+        summary: 'Find all boards',
+        description: 'Get all boards',
+        operationId: 'findAllBoards',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'OK',
+                content: []
+            )
+        ],
+    )]
+    public function findAll(Request $_request, Response $response): Response
+    {
+        try {
+            $boards = $this->findAllBoardUsecase->execute();
+            $response->getBody()->write(json_encode($boards));
             return $response->withStatus(200);
         } catch (Exception $exception) {
             $response->getBody()->write(

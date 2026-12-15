@@ -55,6 +55,22 @@ class TaskRepository
         return [];
     }
 
+    public function findAll(): array
+    {
+        $query = <<< 'SQL'
+            SELECT
+                id,
+                title,
+                body,
+                hex_bgcolor,
+                card AS card_id
+            FROM tasks
+        SQL;
+
+        $tasks = $this->dao->fetchMany($query);
+        return $tasks;
+    }
+
     public function create(CreateTaskDTO $dto): void
     {
         $query = 'INSERT INTO tasks (title, body, hex_bgcolor, card)

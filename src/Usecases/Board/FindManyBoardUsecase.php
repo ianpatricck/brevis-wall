@@ -18,7 +18,6 @@ class FindManyBoardUsecase
     public function execute(array $params = []): array|null
     {
         $limit = !empty($params) && $params['limit'] ? (int) $params['limit'] : null;
-
         $boards = $this->boardRepository->findMany($limit);
 
         if (empty($boards)) {

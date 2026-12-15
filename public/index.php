@@ -96,6 +96,7 @@ $app->group("/api", function ($api) use ($appContainer) {
 
     // Boards
     $api->get("/boards", [$boardController, "findMany"]);
+    $api->get("/boards/details", [$boardController, "findAll"]);
     $api->post("/boards/create", [$boardController, "create"]);
     $api->put("/boards/{id}", [$boardController, "update"]);
     $api->delete("/boards/{id}", [$boardController, "delete"]);

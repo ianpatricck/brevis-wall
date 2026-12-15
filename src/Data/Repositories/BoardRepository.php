@@ -61,6 +61,20 @@ class BoardRepository
         return [];
     }
 
+    public function findAll(): array
+    {
+        $query = <<< 'SQL'
+            SELECT
+                id,
+                name,
+                description
+            FROM boards
+        SQL;
+
+        $boards = $this->dao->fetchMany($query);
+        return $boards;
+    }
+
     public function update(int $id, UpdateBoardDTO $dto): void
     {
         $query = 'UPDATE boards SET name = ? WHERE id = ?';
