@@ -9,6 +9,8 @@
     padding: 6px;
     min-width: 250px;
     min-height: 400px;
+    max-width: 270px;
+    width: 270px;
 }
 
 .card .navbar {
