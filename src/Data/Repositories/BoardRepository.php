@@ -13,24 +13,30 @@ use App\Entities\Board;
 
 class BoardRepository
 {
-    public function __construct(
-        private readonly DAO $dao
-    ) {}
+    public function __construct(private readonly DAO $dao) {}
 
     public function create(CreateBoardDTO $dto): void
     {
-        $query = 'INSERT INTO boards (name, description) VALUES (?, ?)';
+        $query = "INSERT INTO boards (name, description) VALUES (?, ?)";
         $this->dao->execute($query, get_object_vars($dto));
     }
 
     public function findOneById(int $id): Board|null
     {
-        $query = 'SELECT * FROM boards WHERE id = ?';
+        $query = "SELECT * FROM boards WHERE id = ?";
         $board = $this->dao->fetchOne($query, [$id]);
 
         if ($board) {
             $boardArray = get_object_vars($board);
-            $boardEntity = new Board(...array_values($boardArray));
+
+            $boardEntity = new Board(
+                id: $boardArray["id"],
+                name: $boardArray["name"],
+                description: $boardArray["description"],
+                created_at: $boardArray["created_at"],
+                updated_at: $boardArray["updated_at"],
+            );
+
             return $boardEntity;
         }
 
@@ -42,9 +48,9 @@ class BoardRepository
         $boards = [];
 
         if ($limit) {
-            $boards = $this->dao->fetchMany('SELECT * FROM boards LIMIT ?', [$limit]);
+            $boards = $this->dao->fetchMany("SELECT * FROM boards LIMIT ?", [$limit]);
         } else {
-            $boards = $this->dao->fetchMany('SELECT * FROM boards');
+            $boards = $this->dao->fetchMany("SELECT * FROM boards");
         }
 
         if (!empty($boards)) {
@@ -52,7 +58,13 @@ class BoardRepository
 
             foreach ($boards as $board) {
                 $boardArray = get_object_vars($board);
-                $boardEntities[] = new Board(...array_values($boardArray));
+                $boardEntities[] = new Board(
+                    id: $boardArray["id"],
+                    name: $boardArray["name"],
+                    description: $boardArray["description"],
+                    created_at: $boardArray["created_at"],
+                    updated_at: $boardArray["updated_at"],
+                );
             }
 
             return $boardEntities;
@@ -63,7 +75,7 @@ class BoardRepository
 
     public function findAll(): array
     {
-        $query = <<< 'SQL'
+        $query = <<<'SQL'
             SELECT
                 id,
                 name,
@@ -77,11 +89,11 @@ class BoardRepository
 
     public function update(int $id, UpdateBoardDTO $dto): void
     {
-        $query = 'UPDATE boards SET name = ? WHERE id = ?';
+        $query = "UPDATE boards SET name = ? WHERE id = ?";
         $values = [$dto->name, $id];
 
         if ($dto->description) {
-            $query = 'UPDATE boards SET name = ?, description = ? WHERE id = ?';
+            $query = "UPDATE boards SET name = ?, description = ? WHERE id = ?";
             $values = [$dto->name, $dto->description, $id];
         }
 
@@ -90,7 +102,7 @@ class BoardRepository
 
     public function delete(int $id): void
     {
-        $query = 'DELETE FROM boards WHERE id = ?';
+        $query = "DELETE FROM boards WHERE id = ?";
         $this->dao->execute($query, [$id]);
     }
 }

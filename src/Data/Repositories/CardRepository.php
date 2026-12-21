@@ -13,32 +13,42 @@ use App\Entities\Card;
 
 class CardRepository
 {
-    public function __construct(
-        private readonly DAO $dao
-    ) {}
+    public function __construct(private readonly DAO $dao) {}
 
     public function findOne(int $id): Card|null
     {
-        $query = 'SELECT * FROM cards WHERE id = ?';
+        $query = "SELECT * FROM cards WHERE id = ?";
         $card = $this->dao->fetchOne($query, [$id]);
 
         if ($card) {
             $cardArray = get_object_vars($card);
-            $cardEntity = new Card(...array_values($cardArray));
+
+            $cardEntity = new Card(
+                id: $cardArray["id"],
+                name: $cardArray["name"],
+                hex_bgcolor: $cardArray["hex_bgcolor"],
+                board: $cardArray["board"],
+                created_at: $cardArray["created_at"],
+                updated_at: $cardArray["updated_at"],
+            );
+
             return $cardEntity;
         }
 
         return null;
     }
 
-    public function findMany(?int $limit): array
+    public function findMany(?int $boardId): array
     {
         $cards = [];
 
-        if ($limit) {
-            $cards = $this->dao->fetchMany('SELECT * FROM cards LIMIT ?', [$limit]);
+        if ($boardId) {
+            $cards = $this->dao->fetchMany(
+                "SELECT * FROM cards WHERE board = ?",
+                [$boardId],
+            );
         } else {
-            $cards = $this->dao->fetchMany('SELECT * FROM cards');
+            $cards = $this->dao->fetchMany("SELECT * FROM cards");
         }
 
         if (!empty($cards)) {
@@ -46,7 +56,15 @@ class CardRepository
 
             foreach ($cards as $card) {
                 $cardArray = get_object_vars($card);
-                $cardsEntities[] = new Card(...array_values($cardArray));
+
+                $cardsEntities[] = new Card(
+                    id: $cardArray["id"],
+                    name: $cardArray["name"],
+                    hex_bgcolor: $cardArray["hex_bgcolor"],
+                    board: $cardArray["board"],
+                    created_at: $cardArray["created_at"],
+                    updated_at: $cardArray["updated_at"],
+                );
             }
 
             return $cardsEntities;
@@ -57,7 +75,7 @@ class CardRepository
 
     public function findAll(): array
     {
-        $query = <<< 'SQL'
+        $query = <<<'SQL'
             SELECT
                 id,
                 name,
@@ -72,19 +90,19 @@ class CardRepository
 
     public function create(CreateCardDTO $dto): void
     {
-        $query = 'INSERT INTO cards (name, hex_bgcolor, board) VALUES (?, ?, ?)';
+        $query = "INSERT INTO cards (name, hex_bgcolor, board) VALUES (?, ?, ?)";
         $this->dao->execute($query, get_object_vars($dto));
     }
 
     public function update(int $id, UpdateCardDTO $dto): void
     {
-        $query = 'UPDATE cards SET name = ?, hex_bgcolor = ? WHERE id = ?';
+        $query = "UPDATE cards SET name = ?, hex_bgcolor = ? WHERE id = ?";
         $this->dao->execute($query, [...get_object_vars($dto), $id]);
     }
 
     public function delete(int $id): void
     {
-        $query = 'DELETE FROM cards WHERE id = ?';
+        $query = "DELETE FROM cards WHERE id = ?";
         $this->dao->execute($query, [$id]);
     }
 }

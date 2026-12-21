@@ -24,7 +24,15 @@ class CommentRepository
 
         if ($comment) {
             $commentArray = get_object_vars($comment);
-            $commentEntity = new Comment(...array_values($commentArray));
+
+            $commentEntity = new Comment(
+                id: $commentArray["id"],
+                body: $commentArray["body"],
+                task: $commentArray["task"],
+                created_at: $commentArray["created_at"],
+                updated_at: $commentArray["updated_at"]
+            );
+
             return $commentEntity;
         }
 
@@ -46,7 +54,13 @@ class CommentRepository
 
             foreach ($comments as $comment) {
                 $commentArray = get_object_vars($comment);
-                $commentEntities[] = new Comment(...array_values($commentArray));
+                $commentEntities[] = new Comment(
+                    id: $commentArray["id"],
+                    body: $commentArray["body"],
+                    task: $commentArray["task"],
+                    created_at: $commentArray["created_at"],
+                    updated_at: $commentArray["updated_at"]
+                );
             }
 
             return $commentEntities;
