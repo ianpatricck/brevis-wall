@@ -17,11 +17,11 @@ class FindManyCardUsecase
 
     public function execute(array $params = []): array
     {
-        $limit = !empty($params) && $params['limit'] ? (int) $params['limit'] : null;
-        $cards = $this->cardRepository->findMany($limit);
+        $boardId = !empty($params) && $params["boardId"] ? (int) $params["boardId"] : null;
+        $cards = $this->cardRepository->findMany($boardId);
 
         if (empty($cards)) {
-            throw new Exception('Cards could not be found', 404);
+            throw new Exception("Cards could not be found", 404);
         }
 
         return $cards;
