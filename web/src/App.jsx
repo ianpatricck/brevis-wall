@@ -14,21 +14,27 @@ import { NotFound } from "@/pages/NotFound/NotFound";
 import { Footer } from "@/layout/Footer/Footer";
 import { Navbar } from "@/layout/Navbar/Navbar";
 import ModalProvider from "@/context/ModalContext";
+import ToastProvider from "@/context/ToastContext";
+import BoardsProvider from "@/context/BoardsContext";
 
 export function App() {
   return (
-    <ModalProvider>
-      <Navbar />
-      <LocationProvider>
-        <ErrorBoundary>
-          <Router>
-            <Route path="/" component={Dashboard} />
-            <NotFound default />
-          </Router>
-        </ErrorBoundary>
+    <BoardsProvider>
+      <ToastProvider>
+        <ModalProvider>
+          <Navbar />
+          <LocationProvider>
+            <ErrorBoundary>
+              <Router>
+                <Route path="/" component={Dashboard} />
+                <NotFound default />
+              </Router>
+            </ErrorBoundary>
 
-        <Footer />
-      </LocationProvider>
-    </ModalProvider>
+            <Footer />
+          </LocationProvider>
+        </ModalProvider>
+      </ToastProvider>
+    </BoardsProvider>
   );
 }
