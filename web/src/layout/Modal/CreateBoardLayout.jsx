@@ -1,8 +1,8 @@
 /* ---------------------------------
- * Layout para criar um card
+ * Layout para criar um board
  * ---------------------------------
  * Formulário para registrar um novo
- * card dentro do quadro selecionado.
+ * board dentro do quadro selecionado.
  *
  */
 
