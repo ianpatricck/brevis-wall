@@ -14,36 +14,21 @@ import { Button } from "@/components/Button/Button";
 import Canva from "@/layout/Canva/Canva";
 import { useContext, useEffect, useState } from "preact/hooks";
 import { ModalContext } from "@/context/ModalContext";
-import { getBoards } from "@/api/getBoards";
+import { getBoards } from "@/services/boards/getBoards";
+import { BoardsContext } from "@/context/BoardsContext";
 
 export function Dashboard() {
   const setModal = useContext(ModalContext);
+  const {
+    updatedBoards,
+    setUpdatedBoards,
+    selectedBoard,
+    setSelectedBoard
+  } = useContext(BoardsContext);
 
-  const [boards, setBoards] = useState([]);
-  const [selectedBoard, setSelectedBoard] = useState(null);
-  const [cardsIndex, setCardsIndex] = useState(null);
-
-  useEffect(() => {
-    let boardsResponse = getBoards();
-    setBoards(boardsResponse);
-
-    // Ajusta o formato do JSON dos cards para serem exibidos
-    // dentro do Canva.
-    let cardsIndexMap = {};
-    boardsResponse.forEach((board) => {
-      Object.entries(board.cards).map(([key, value]) => {
-        cardsIndexMap[key] = value.name;
-      });
-
-      const cards = {};
-      Object.entries(board.cards).forEach(([key, value]) => {
-        cards[key] = value.tasks;
-      });
-
-      board.cards = cards;
-    });
-
-    setCardsIndex(cardsIndexMap);
+  useEffect(async () => {
+    let boardsResponse = await getBoards();
+    setUpdatedBoards(boardsResponse);
 
     return () => {
       boardsResponse = null;
@@ -51,7 +36,7 @@ export function Dashboard() {
   }, []);
 
   const chooseBoard = (id) => {
-    const board = boards.find((item) => item.id == id);
+    const board = updatedBoards.find((item) => item.id == id);
     setSelectedBoard(board);
   };
 
@@ -67,7 +52,7 @@ export function Dashboard() {
           </div>
 
           <div className="boards">
-            {boards.map((board) => (
+            {updatedBoards.map((board) => (
               <span
                 className="board__item"
                 key={board.id}
@@ -92,7 +77,10 @@ export function Dashboard() {
               <h2>Board not selected</h2>
             </main>
           ) : (
-            <Canva cards={selectedBoard.cards} cardsIndex={cardsIndex} />
+            <Canva
+              board={selectedBoard}
+              cards={selectedBoard.cards}
+            />
           )}
         </section>
       </main>
