@@ -5,3 +5,23 @@
     overflow-x: scroll;
     scrollbar-width: thin;
 }
+
+.card-not-found {
+    padding: 2em;
+
+    h2 {
+        color: var(--color-gray);
+        margin-bottom: 1em;
+        font-weight: 100;
+    }
+}
+
+.task-not-found {
+    display: flex;
+    justify-content: center;
+    span {
+        color: var(--color-gray);
+        margin-bottom: 1em;
+        font-weight: 100;
+    }
+}

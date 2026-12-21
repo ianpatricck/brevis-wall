@@ -13,16 +13,44 @@ import { DragDropProvider } from "@dnd-kit/react";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import Card from "@/components/Card/Card";
 import Task from "@/components/Task/Task";
+import { Button } from "@/components/Button/Button";
 import { ModalContext } from "@/context/ModalContext";
+import { getCards } from "@/services/cards/getCards";
+import { BoardsContext } from "@/context/BoardsContext";
 
-export default function Canva({ cards, cardsIndex }) {
+export default function Canva({ board, cards }) {
   const setModal = useContext(ModalContext);
+  const { cardsIndex } = useContext(BoardsContext);
+
   const [cardItems, setCardItems] = useState(cards);
+  const [indexes, setIndexes] = useState({});
   const canvaRef = useRef(null);
 
+  // Atualiza os cards assim que os boards são carregados
   useEffect(() => {
     setCardItems(cards);
+
+    let filteredIndexes = Object.entries(cardsIndex).filter(([key, value]) => {
+      if (cards[key]) return [key, value];
+    });
+
+    filteredIndexes = Object.fromEntries(filteredIndexes);
+    setIndexes(filteredIndexes);
+
   }, [cards]);
+
+  // Atualiza sempre que se cria/modifica um card
+  // a partir do modal
+  useEffect(() => {
+
+    let filteredIndexes = Object.entries(cardsIndex).filter(([key, value]) => {
+      if (cardItems[key]) return [key, value];
+    });
+
+    filteredIndexes = Object.fromEntries(filteredIndexes);
+    setIndexes(filteredIndexes);
+
+  }, [cardItems]);
 
   useEffect(() => {
     const canva = canvaRef.current;
@@ -50,20 +78,44 @@ export default function Canva({ cards, cardsIndex }) {
       }}
     >
       <main className="canva" ref={canvaRef}>
-        {Object.entries(cardsIndex).map(([key, value]) => (
-          <Card key={key} id={key} name={value}>
-            {cardItems[key].map((item) => (
-              <Task
-                key={item.id}
-                id={item.id}
-                index={item.id}
-                column={key}
-                name={item.name}
-                onClick={() => setModal(true, "EDIT_TASK")}
-              />
+        {Object.keys(cardItems).length ? (
+          <>
+            {Object.entries(indexes).map(([key, value]) => (
+              <Card key={key} id={key} name={value} setCardItems={setCardItems}>
+                {(cardItems[key] && cardItems[key].length != 0) ? cardItems[key].map((item) => (
+                      <Task
+                        key={item.id}
+                        id={item.id}
+                        index={item.id}
+                        column={key}
+                        name={item.name}
+                        onClick={() => setModal(true, "EDIT_TASK")}
+                      />
+                    ))
+                  : (
+                    <div className="task-not-found">
+                      <span>There is no task yet</span>
+                    </div>
+                  )}
+              </Card>
             ))}
-          </Card>
-        ))}
+          </>
+        ) : (
+          <div className="card-not-found">
+            <h2>This board does not have any card</h2>
+            <Button
+              variant="blue"
+              onClick={() =>
+                setModal(true, "CREATE_CARD", {
+                  boardId: board.id,
+                  setCardItems: setCardItems
+                })
+              }
+            >
+              Create card
+            </Button>
+          </div>
+        )}
       </main>
     </DragDropProvider>
   );
