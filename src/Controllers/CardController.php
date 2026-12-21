@@ -112,9 +112,9 @@ class CardController
         operationId: 'findManyCards',
         parameters: [
             new OA\Parameter(
-                name: 'limit',
+                name: 'boardId',
                 in: 'query',
-                description: 'limit value that needed to be considered for filter cards',
+                description: 'Board Id that cards belongs to',
                 required: false,
             ),
         ],
@@ -199,12 +199,17 @@ class CardController
             $body = $request->getParsedBody();
             $board = $this->findBoardUsecase->execute($body['board']);
 
+            if (!$board) {
+                throw new Exception("Board could not be found!", 404);
+            }
+
             $createCardDTO = new CreateCardDTO(...$body);
             $this->createCardUsecase->execute($createCardDTO);
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Card was created successfully'
+                    "status" => 201,
+                    "message" => "Card was created successfully"
                 ])
             );
 
@@ -212,7 +217,8 @@ class CardController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
-                    'message' => $exception->getMessage()
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
                 ])
             );
 
@@ -320,6 +326,7 @@ class CardController
 
             $response->getBody()->write(
                 json_encode([
+                    "status" => 201,
                     'message' => 'Card was deleted successfully'
                 ])
             );
@@ -328,6 +335,7 @@ class CardController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
+                    "status" => 201,
                     'message' => $exception->getMessage()
                 ])
             );
