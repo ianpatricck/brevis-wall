@@ -71,6 +71,7 @@ class TaskController
                 'id' => $task->getId(),
                 'title' => $task->getTitle(),
                 'body' => $task->getBody(),
+                'cardId' => $task->getCard(),
                 'created_at' => $task->getCreatedAt(),
                 'updated_at' => $task->getUpdatedAt(),
             ];
@@ -138,6 +139,7 @@ class TaskController
                     'id' => $task->getId(),
                     'title' => $task->getTitle(),
                     'body' => $task->getBody(),
+                    'cardId' => $task->getCard(),
                     'created_at' => $task->getCreatedAt(),
                     'updated_at' => $task->getUpdatedAt(),
                 ];
