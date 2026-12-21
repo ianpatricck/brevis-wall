@@ -6,21 +6,34 @@ final class CreateBoardTable extends AbstractMigration
 {
     public function up(): void
     {
-        if (!$this->hasTable('boards')) {
-            $table = $this->table('boards');
+        if (!$this->hasTable("boards")) {
+            $table = $this->table("boards");
 
-            $table->addColumn('name', 'string', ['limit' => 100, 'null' => false]);
-            $table->addColumn('description', 'string', ['limit' => 500]);
-            $table->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP']);
-            $table->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP']);
+            $table->addColumn("name", "string", [
+                "limit" => 100,
+                "null" => false,
+            ]);
+
+            $table->addColumn("description", "string", [
+                "limit" => 500
+            ]);
+
+            $table->addColumn("created_at", "timestamp", [
+                "default" => "CURRENT_TIMESTAMP",
+            ]);
+
+            $table->addColumn("updated_at", "timestamp", [
+                "default" => "CURRENT_TIMESTAMP",
+            ]);
+
             $table->save();
         }
     }
 
     public function down(): void
     {
-        if ($this->hasTable('boards')) {
-            $table = $this->table('boards')->drop();
+        if ($this->hasTable("boards")) {
+            $table = $this->table("boards")->drop();
             $table->save();
         }
     }
