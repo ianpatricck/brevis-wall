@@ -69,11 +69,15 @@ class FindAllBoardUseCase
                     "name" => $task->title,
                 ];
 
-                $boardId = $cardsList[$task->card_id]["board_id"];
-                $boardsList[$boardId]["cards"][$task->card_id]["tasks"][] = [
-                    "id" => $task->id,
-                    "name" => $task->title,
-                ];
+                if (isset($cardsList[$task->card_id]["board_id"])) {
+                    $boardId    = $cardsList[$task->card_id]["board_id"];
+                    $taskCardId = $task->card_id;
+
+                    $boardsList[$boardId]["cards"][$taskCardId]["tasks"][] = [
+                        "id" => $task->id,
+                        "name" => $task->title,
+                    ];
+                }
             }
         }
 
