@@ -15,6 +15,7 @@ import { Modal } from "@/layout/Modal/Modal";
 import { CreateBoardLayout } from "@/layout/Modal/CreateBoardLayout";
 import { EditTaskLayout } from "@/layout/Modal/EditTaskLayout";
 import { EditCardLayout } from "@/layout/Modal/EditCardLayout";
+import { CreateCardLayout } from "@/layout/Modal/CreateCardLayout";
 
 // Context API - Modal
 export const ModalContext = createContext();
@@ -23,17 +24,20 @@ export const ModalContext = createContext();
 export default function ModalProvider({ children }) {
   const [openModal, setOpenModal] = useState(false);
   const [modalStatus, setModalStatus] = useState(null);
+  const [modalProps, setModalProps] = useState(null);
 
-  const setModal = (openModal, modalStatus) => {
+  const setModal = (openModal, modalStatus, props = null) => {
     setOpenModal(openModal);
     setModalStatus(modalStatus);
+    setModalProps(props);
   };
 
   // Opções de abertura do modal (status)
   const layout = {
     CREATE_BOARD: <CreateBoardLayout />,
-    EDIT_CARD: <EditCardLayout />,
-    EDIT_TASK: <EditTaskLayout />,
+    CREATE_CARD: <CreateCardLayout {...modalProps} />,
+    EDIT_CARD: <EditCardLayout {...modalProps} />,
+    EDIT_TASK: <EditTaskLayout {...modalProps} />
   };
 
   return (
