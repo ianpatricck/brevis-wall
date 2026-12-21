@@ -12,7 +12,7 @@ import { useContext } from "preact/hooks";
 import { ModalContext } from "@/context/ModalContext";
 import EditIcon from "/images/edit.svg";
 
-export default function Card({ children, id, name }) {
+export default function Card({ children, id, name, setCardItems }) {
   const setModal = useContext(ModalContext);
   const { ref } = useDroppable({
     id,
@@ -28,7 +28,10 @@ export default function Card({ children, id, name }) {
         <img
           className="card__edit"
           src={EditIcon}
-          onClick={() => setModal(true, "EDIT_CARD")}
+          onClick={() => setModal(true, "EDIT_CARD", {
+            cardId: id,
+            setCardItems: setCardItems
+          })}
         />
       </header>
 
