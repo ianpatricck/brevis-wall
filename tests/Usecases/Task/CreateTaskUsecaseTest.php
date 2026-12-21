@@ -3,18 +3,14 @@
 use App\DTO\CreateBoardDTO;
 use App\DTO\CreateCardDTO;
 use App\DTO\CreateTaskDTO;
-use App\DTO\CreateUserDTO;
 use App\Entities\Board;
 use App\Entities\Card;
-use App\Entities\User;
 use App\Usecases\Board\CreateBoardUsecase;
 use App\Usecases\Board\FindManyBoardUsecase;
 use App\Usecases\Card\CreateCardUsecase;
 use App\Usecases\Card\FindManyCardUsecase;
 use App\Usecases\Task\CreateTaskUsecase;
 use App\Usecases\Task\FindManyTaskUsecase;
-use App\Usecases\User\CreateUserUsecase;
-use App\Usecases\User\FindUserUsecase;
 use PHPUnit\Framework\TestCase;
 
 final class CreateTaskUsecaseTest extends TestCase
