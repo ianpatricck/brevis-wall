@@ -176,7 +176,8 @@ class BoardController
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Board was created successfully'
+                    "status" => 201,
+                    "message" => "Board was created successfully"
                 ])
             );
 
@@ -184,6 +185,7 @@ class BoardController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
+                    "status" => $exception->getCode(),
                     'message' => $exception->getMessage()
                 ])
             );
