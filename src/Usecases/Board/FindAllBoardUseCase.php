@@ -33,7 +33,7 @@ class FindAllBoardUseCase
         }
 
         foreach ($boards as $board) {
-            if ($board) {
+            if ($board && isset($board->id)) {
                 $boardsList[$board->id] = [
                     "id" => $board->id,
                     "name" => $board->name,
