@@ -12,7 +12,7 @@ import NewIcon from "/images/new.svg";
 import BoardIcon from "/images/board.svg";
 import { Button } from "@/components/Button/Button";
 import Canva from "@/layout/Canva/Canva";
-import { useContext, useEffect, useState } from "preact/hooks";
+import { useContext, useEffect } from "preact/hooks";
 import { ModalContext } from "@/context/ModalContext";
 import { getBoards } from "@/services/boards/getBoards";
 import { BoardsContext } from "@/context/BoardsContext";
@@ -25,7 +25,8 @@ export function Dashboard() {
     updatedBoards,
     setUpdatedBoards,
     selectedBoard,
-    setSelectedBoard
+    setSelectedBoard,
+    setCardItems,
   } = useContext(BoardsContext);
 
   useEffect(async () => {
@@ -82,6 +83,17 @@ export function Dashboard() {
                     boardId: selectedBoard.id
                   })}
                 />
+
+                <Button
+                  onClick={() => setModal(true, "CREATE_CARD", {
+                    boardId: selectedBoard.id,
+                    setCardItems: setCardItems,
+                  })}
+                >
+                  <img src={NewIcon} style={{ marginRight: 5 }} />
+                  Create card
+                </Button>
+
               </nav>
             )}
           </header>

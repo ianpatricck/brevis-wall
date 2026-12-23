@@ -72,6 +72,7 @@
         padding: 5px;
         display: flex;
         justify-content: space-between;
+        align-items: center;
 
         span {
             font-weight: bolder;
@@ -83,9 +84,17 @@
         }
 
         .content__navbar__action {
+
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            width: 200px;
+
             .board__edit {
                 cursor: pointer;
                 transition-duration: .5s;
+                margin-right: 10px;
+                height: 25px;
 
                 &:hover {
                     scale: 1.03;
