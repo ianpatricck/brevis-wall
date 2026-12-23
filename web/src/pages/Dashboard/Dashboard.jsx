@@ -16,9 +16,11 @@ import { useContext, useEffect, useState } from "preact/hooks";
 import { ModalContext } from "@/context/ModalContext";
 import { getBoards } from "@/services/boards/getBoards";
 import { BoardsContext } from "@/context/BoardsContext";
+import EditIcon from "/images/edit.svg";
 
 export function Dashboard() {
   const setModal = useContext(ModalContext);
+
   const {
     updatedBoards,
     setUpdatedBoards,
@@ -70,6 +72,18 @@ export function Dashboard() {
             <span className={selectedBoard == null && "unselected"}>
               {selectedBoard?.name ?? "Select a board"}
             </span>
+
+            {selectedBoard && (
+              <nav className="content__navbar__action">
+                <img
+                  className="board__edit"
+                  src={EditIcon}
+                  onClick={() => setModal(true, "EDIT_BOARD", {
+                    boardId: selectedBoard.id
+                  })}
+                />
+              </nav>
+            )}
           </header>
 
           {selectedBoard == null ? (
@@ -77,10 +91,7 @@ export function Dashboard() {
               <h2>Board not selected</h2>
             </main>
           ) : (
-            <Canva
-              board={selectedBoard}
-              cards={selectedBoard.cards}
-            />
+            <Canva board={selectedBoard} cards={selectedBoard.cards} />
           )}
         </section>
       </main>
