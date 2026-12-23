@@ -13,7 +13,7 @@ use PDO;
 
 class DatabaseInMemory implements BaseAdapter
 {
-    protected $connection = null;
+    protected mixed $connection = null;
 
     /**
      * Start the SQLite PDO connection
@@ -26,6 +26,7 @@ class DatabaseInMemory implements BaseAdapter
             $configPDO = 'sqlite:' . __DIR__ . '/../../../database.db';
             $this->connection = new PDO($configPDO);
             $this->connection->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_OBJ);
+            $this->connection->exec("PRAGMA foreign_keys = ON");
         } catch (\PDOException $exception) {
             echo $exception->getMessage();
         }
