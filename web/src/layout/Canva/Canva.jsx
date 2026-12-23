@@ -15,14 +15,12 @@ import Card from "@/components/Card/Card";
 import Task from "@/components/Task/Task";
 import { Button } from "@/components/Button/Button";
 import { ModalContext } from "@/context/ModalContext";
-import { getCards } from "@/services/cards/getCards";
 import { BoardsContext } from "@/context/BoardsContext";
 
 export default function Canva({ board, cards }) {
   const setModal = useContext(ModalContext);
-  const { cardsIndex } = useContext(BoardsContext);
+  const { cardsIndex, cardItems, setCardItems } = useContext(BoardsContext);
 
-  const [cardItems, setCardItems] = useState(cards);
   const [indexes, setIndexes] = useState({});
   const canvaRef = useRef(null);
 
