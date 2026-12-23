@@ -7,22 +7,31 @@
  *
  */
 
-import "./EditCardLayout.css";
+import "./EditBoardLayout.css";
 import { TextField } from "@/components/TextField/TextField";
+import { TextArea } from "@/components/TextArea/TextArea";
 import { Button } from "@/components/Button/Button";
 import { useContext, useState } from "preact/hooks";
-import { deleteCard } from "@/services/cards/deleteCard";
 import { ToastContext } from "@/context/ToastContext";
 import { BoardsContext } from "@/context/BoardsContext";
 import { ModalContext } from "@/context/ModalContext";
 import { getBoards } from "@/services/boards/getBoards";
 import { deleteBoard } from "@/services/boards/deleteBoard";
+import { updateBoard } from "@/services/boards/updateBoard";
 
 export function EditBoardLayout(props) {
-  const [deleteAction, setDeleteAction] = useState(false);
-  const setToastMessage = useContext(ToastContext);
-  const { setUpdatedBoards, setSelectedBoard } = useContext(BoardsContext);
   const setModal = useContext(ModalContext);
+  const {
+    setUpdatedBoards,
+    selectedBoard,
+    setSelectedBoard
+  } = useContext(BoardsContext);
+
+  const setToastMessage = useContext(ToastContext);
+
+  const [deleteAction, setDeleteAction] = useState(false);
+  const [name, setName] = useState(selectedBoard.name);
+  const [description, setDescription] = useState(selectedBoard.description);
 
   async function submitDeleteBoard() {
     const { boardId } = props;
@@ -42,8 +51,40 @@ export function EditBoardLayout(props) {
     setSelectedBoard(null);
   }
 
+  async function submitEditBoard(e) {
+    e.preventDefault();
+
+    const { boardId } = props;
+
+    if (!name.trim().length || !description.trim().length) {
+      setToastMessage("Fields cannot be empty!", "DANGER");
+      return;
+    }
+
+    const payload = {
+      name: name,
+      description: description
+    };
+
+    const response = await updateBoard(boardId, payload);
+
+    if (response.status != 200) {
+      setToastMessage(response.message, "DANGER");
+      return;
+    }
+
+    setToastMessage(response.message, "SUCCESS");
+    setModal(false, null);
+
+    const boardsResponse = await getBoards();
+    setUpdatedBoards(boardsResponse);
+
+    const boardSelected = boardsResponse.find(board => board.id == boardId);
+    setSelectedBoard(boardSelected);
+  }
+
   return (
-    <form className="edit-card" method="POST">
+    <form className="edit-board" method="POST" onSubmit={submitEditBoard}>
       <div className="menu">
         <h2>Edit board</h2>
         <Button
@@ -82,13 +123,12 @@ export function EditBoardLayout(props) {
         name="name"
         label="Name"
         placeholder="New name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
       />
 
-      <TextField
-        type="text"
-        name="description"
-        label="Description"
-        placeholder="New description"
+      <TextArea
+        value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
 
