@@ -217,7 +217,7 @@ class BoardController
             ),
         ],
         responses: [
-            new OA\Response(response: 201, description: 'Board was updated successfully'),
+            new OA\Response(response: 200, description: 'Board was updated successfully'),
             new OA\Response(response: 400, description: 'Something was wrong'),
             new OA\Response(response: 404, description: 'Board not found'),
         ],
@@ -245,7 +245,7 @@ class BoardController
                 ])
             );
 
-            return $response->withStatus(201);
+            return $response->withStatus(200);
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
