@@ -240,7 +240,8 @@ class BoardController
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Board was updated successfully'
+                    "status" => 200,
+                    "message" => "Board was updated successfully"
                 ])
             );
 
@@ -248,7 +249,8 @@ class BoardController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
-                    'message' => $exception->getMessage()
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
                 ])
             );
 
