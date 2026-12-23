@@ -30,6 +30,7 @@ export default function Card({ children, id, name, setCardItems }) {
           src={EditIcon}
           onClick={() => setModal(true, "EDIT_CARD", {
             cardId: id,
+            cardName: name,
             setCardItems: setCardItems
           })}
         />

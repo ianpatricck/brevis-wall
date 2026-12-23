@@ -250,7 +250,7 @@ class CardController
             ),
         ],
         responses: [
-            new OA\Response(response: 201, description: 'Card was updated successfully'),
+            new OA\Response(response: 200, description: 'Card was updated successfully'),
             new OA\Response(response: 400, description: 'Something was wrong'),
             new OA\Response(response: 404, description: 'Card not found'),
         ],
@@ -273,15 +273,17 @@ class CardController
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Card was updated successfully'
+                    "status" => 200,
+                    "message" => "Card was updated successfully"
                 ])
             );
 
-            return $response->withStatus(201);
+            return $response->withStatus(200);
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
-                    'message' => $exception->getMessage()
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
                 ])
             );
 
