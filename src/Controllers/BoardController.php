@@ -292,7 +292,8 @@ class BoardController
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Board was deleted successfully'
+                    "status" => 201,
+                    "message" => "Board was deleted successfully"
                 ])
             );
 
@@ -300,7 +301,8 @@ class BoardController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
-                    'message' => $exception->getMessage()
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
                 ])
             );
 
