@@ -18,6 +18,7 @@ export default function BoardsProvider({ children }) {
   const [updatedBoards, setBoards] = useState([]);
   const [cardsIndex, setCardsIndex] = useState(null);
   const [selectedBoard, setSelectedBoard] = useState(null);
+  const [cardItems, setCardItems] = useState([]);
 
   function setUpdatedBoards(boardsResponse) {
     let cardsIndexMap = adjustCardsFormat(boardsResponse);
@@ -35,6 +36,8 @@ export default function BoardsProvider({ children }) {
         setCardsIndex,
         selectedBoard,
         setSelectedBoard,
+        cardItems,
+        setCardItems
       }}
     >
       {children}
