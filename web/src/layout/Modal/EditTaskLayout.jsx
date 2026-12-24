@@ -17,9 +17,12 @@ import { BoardsContext } from "@/context/BoardsContext";
 import { ModalContext } from "@/context/ModalContext";
 import { deleteTask } from "@/services/tasks/deleteTask";
 import { getBoards } from "@/services/boards/getBoards";
+import { updateTask } from "@/services/tasks/updateTask";
 
 export function EditTaskLayout(props) {
   const [deleteAction, setDeleteAction] = useState(false);
+  const [title, setTitle] = useState(props.taskTitle);
+  const [description, setDescription] = useState(props.taskDescription);
 
   const { setUpdatedBoards, selectedBoard } = useContext(BoardsContext);
   const setToastMessage = useContext(ToastContext);
@@ -44,8 +47,41 @@ export function EditTaskLayout(props) {
     setCardItems(boardSelected.cards);
   }
 
+  async function submitEditTask(e) {
+    e.preventDefault();
+
+    const { taskId, setCardItems  } = props;
+
+    if (!title.trim().length, !description.trim().length) {
+      setToastMessage("Fields cannot be empty!", "DANGER");
+      return;
+    }
+
+    const payload = {
+      title: title,
+      body: description,
+      hex_bgcolor: "#000000"
+    };
+
+    const response = await updateTask(taskId, payload);
+
+    if (response.status != 200) {
+      setToastMessage(response.message, "DANGER");
+      return;
+    }
+
+    setToastMessage(response.message, "SUCCESS");
+    setModal(false, null);
+
+    const boardsResponse = await getBoards();
+    setUpdatedBoards(boardsResponse);
+
+    const boardSelected = boardsResponse.find(board => board.id == selectedBoard.id);
+    setCardItems(boardSelected.cards);
+  }
+
   return (
-    <form className="edit-task" method="POST">
+    <form className="edit-task" method="POST" onSubmit={submitEditTask}>
       <div className="menu">
         <h2>Edit task</h2>
         <Button
@@ -88,9 +124,14 @@ export function EditTaskLayout(props) {
         name="title"
         label="Title"
         placeholder="New title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
       />
 
-      <TextArea />
+      <TextArea
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />
 
       <Button type="submit" variant="blue">
         Update
