@@ -1,8 +1,8 @@
 /* ---------------------------------
- * Layout para editar um card
+ * Layout para editar um board
  * ---------------------------------
- * Formulário EditCardLayout para
- * editar propriedades do card ou
+ * Formulário EditBoardLayout para
+ * editar propriedades do board ou
  * excluir.
  *
  */
