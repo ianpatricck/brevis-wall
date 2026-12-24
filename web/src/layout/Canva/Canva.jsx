@@ -95,6 +95,24 @@ export default function Canva({ board, cards }) {
                       <span>There is no task yet</span>
                     </div>
                   )}
+
+                <div className="add-task">
+                  <Button
+                    variant="blue--transparent"
+                    style={{
+                      padding: 4,
+                      fontSize: 14,
+                      letterSpacing: "2px",
+                      display: "flex"
+                    }}
+                    onClick={() => setModal(true, "CREATE_TASK", {
+                      boardId: board.id,
+                      cardId: Number(key),
+                      setCardItems: setCardItems,
+                    })}
+                  ><b>+</b>&nbsp;New task</Button>
+                </div>
+
               </Card>
             ))}
           </>

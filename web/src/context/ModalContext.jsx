@@ -16,7 +16,8 @@ import { CreateBoardLayout } from "@/layout/Modal/CreateBoardLayout";
 import { EditTaskLayout } from "@/layout/Modal/EditTaskLayout";
 import { EditCardLayout } from "@/layout/Modal/EditCardLayout";
 import { CreateCardLayout } from "@/layout/Modal/CreateCardLayout";
-import { EditBoardLayout } from "../layout/Modal/EditBoardLayout";
+import { EditBoardLayout } from "@/layout/Modal/EditBoardLayout";
+import { CreateTaskLayout } from "@/layout/Modal/CreateTaskLayout";
 
 // Context API - Modal
 export const ModalContext = createContext();
@@ -37,6 +38,7 @@ export default function ModalProvider({ children }) {
   const layout = {
     CREATE_BOARD: <CreateBoardLayout />,
     CREATE_CARD: <CreateCardLayout {...modalProps} />,
+    CREATE_TASK: <CreateTaskLayout {...modalProps} />,
     EDIT_BOARD: <EditBoardLayout {...modalProps}/>,
     EDIT_CARD: <EditCardLayout {...modalProps} />,
     EDIT_TASK: <EditTaskLayout {...modalProps} />
