@@ -12,7 +12,7 @@ const deleteBoard = async (boardId) => {
     const response = await api.delete("/boards/" + boardId);
     const data = response.data ?? [];
 
-    if (data.status == 201) {
+    if (data.status == 200) {
       return data;
     }
 

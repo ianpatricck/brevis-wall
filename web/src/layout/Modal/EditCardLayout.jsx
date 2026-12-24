@@ -29,7 +29,7 @@ export function EditCardLayout(props) {
     const { cardId, setCardItems } = props;
     const response = await deleteCard(cardId);
 
-    if (response.status != 201) {
+    if (response.status != 200) {
       setToastMessage(response.message, "DANGER");
       return;
     }

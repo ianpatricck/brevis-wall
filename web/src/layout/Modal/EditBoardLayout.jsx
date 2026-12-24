@@ -37,7 +37,7 @@ export function EditBoardLayout(props) {
     const { boardId } = props;
     const response = await deleteBoard(boardId);
 
-    if (response.status != 201) {
+    if (response.status != 200) {
       setToastMessage(response.message, "DANGER");
       return;
     }

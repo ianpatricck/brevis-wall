@@ -12,7 +12,7 @@ const deleteCard = async (cardId) => {
     const response = await api.delete("/cards/" + cardId);
     const data = response.data ?? [];
 
-    if (data.status == 201) {
+    if (data.status == 200) {
       return data;
     }
 
