@@ -196,7 +196,8 @@ class TaskController
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Task was created successfully'
+                    "status" => 201,
+                    "message" => "Task was created successfully"
                 ])
             );
 
@@ -204,7 +205,8 @@ class TaskController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
-                    'message' => $exception->getMessage()
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
                 ])
             );
 
