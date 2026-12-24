@@ -87,7 +87,10 @@ export default function Canva({ board, cards }) {
                         index={item.id}
                         column={key}
                         name={item.name}
-                        onClick={() => setModal(true, "EDIT_TASK")}
+                        onClick={() => setModal(true, "EDIT_TASK", {
+                          taskId: item.id,
+                          setCardItems: setCardItems
+                        })}
                       />
                     ))
                   : (

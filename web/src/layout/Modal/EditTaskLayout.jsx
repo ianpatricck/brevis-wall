@@ -11,10 +11,38 @@ import "./EditTaskLayout.css";
 import { TextField } from "@/components/TextField/TextField";
 import { Button } from "@/components/Button/Button";
 import { TextArea } from "@/components/TextArea/TextArea";
-import { useState } from "preact/hooks";
+import { useContext, useState } from "preact/hooks";
+import { ToastContext } from "@/context/ToastContext";
+import { BoardsContext } from "@/context/BoardsContext";
+import { ModalContext } from "@/context/ModalContext";
+import { deleteTask } from "@/services/tasks/deleteTask";
+import { getBoards } from "@/services/boards/getBoards";
 
-export function EditTaskLayout() {
+export function EditTaskLayout(props) {
   const [deleteAction, setDeleteAction] = useState(false);
+
+  const { setUpdatedBoards, selectedBoard } = useContext(BoardsContext);
+  const setToastMessage = useContext(ToastContext);
+  const setModal = useContext(ModalContext);
+
+  async function submitDeleteTask() {
+    const { taskId, setCardItems } = props;
+    const response = await deleteTask(taskId);
+
+    if (response.status != 200) {
+      setToastMessage(response.message, "DANGER");
+      return;
+    }
+
+    setToastMessage(response.message, "SUCCESS");
+    setModal(false, null);
+
+    const boardsResponse = await getBoards();
+    setUpdatedBoards(boardsResponse);
+
+    const boardSelected = boardsResponse.find(board => board.id == selectedBoard.id);
+    setCardItems(boardSelected.cards);
+  }
 
   return (
     <form className="edit-task" method="POST">
@@ -37,7 +65,11 @@ export function EditTaskLayout() {
           <p className="warning__message">This action cannot be undone</p>
 
           <div className="btn-group">
-            <Button type="button" variant="red">
+            <Button
+              type="button"
+              variant="red"
+              onClick={submitDeleteTask}
+            >
               Continue
             </Button>
             <Button
