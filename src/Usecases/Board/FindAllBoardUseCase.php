@@ -67,6 +67,7 @@ class FindAllBoardUseCase
                 $cardsList[$task->card_id]["tasks"][] = [
                     "id" => $task->id,
                     "name" => $task->title,
+                    "description" => $task->body
                 ];
 
                 if (isset($cardsList[$task->card_id]["board_id"])) {
@@ -76,6 +77,7 @@ class FindAllBoardUseCase
                     $boardsList[$boardId]["cards"][$taskCardId]["tasks"][] = [
                         "id" => $task->id,
                         "name" => $task->title,
+                        "description" => $task->body
                     ];
                 }
             }
