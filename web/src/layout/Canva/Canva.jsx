@@ -10,7 +10,7 @@
 import "./Canva.css";
 import { move } from "@dnd-kit/helpers";
 import { DragDropProvider } from "@dnd-kit/react";
-import { useContext, useEffect, useRef, useState } from "preact/hooks";
+import { useContext, useEffect, useState } from "preact/hooks";
 import Card from "@/components/Card/Card";
 import Task from "@/components/Task/Task";
 import { Button } from "@/components/Button/Button";
@@ -22,7 +22,6 @@ export default function Canva({ board, cards }) {
   const { cardsIndex, cardItems, setCardItems } = useContext(BoardsContext);
 
   const [indexes, setIndexes] = useState({});
-  const canvaRef = useRef(null);
 
   // Atualiza os cards assim que os boards são carregados
   useEffect(() => {
@@ -50,23 +49,6 @@ export default function Canva({ board, cards }) {
 
   }, [cardItems]);
 
-  useEffect(() => {
-    const canva = canvaRef.current;
-
-    if (!canva) return;
-
-    const handleWheel = (event) => {
-      event.preventDefault();
-      canva.scrollLeft += event.deltaY;
-    };
-
-    canva.addEventListener("wheel", handleWheel, { passive: false });
-
-    return () => {
-      canva.removeEventListener("wheel", handleWheel);
-    };
-  }, []);
-
   return (
     <DragDropProvider
       onDragOver={(event) => {
@@ -75,7 +57,7 @@ export default function Canva({ board, cards }) {
         setCardItems((cards) => move(cards, event));
       }}
     >
-      <main className="canva" ref={canvaRef}>
+      <main className="canva">
         {Object.keys(cardItems).length ? (
           <>
             {Object.entries(indexes).map(([key, value]) => (
