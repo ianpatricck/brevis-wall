@@ -238,7 +238,7 @@ class TaskController
             ),
         ],
         responses: [
-            new OA\Response(response: 201, description: 'Task was updated successfully'),
+            new OA\Response(response: 200, description: 'Task was updated successfully'),
             new OA\Response(response: 400, description: 'Something was wrong'),
             new OA\Response(response: 404, description: 'Task not found'),
         ],
@@ -261,7 +261,8 @@ class TaskController
 
             $response->getBody()->write(
                 json_encode([
-                    'message' => 'Task was updated successfully'
+                    "status" => 200,
+                    "message" => "Task was updated successfully"
                 ])
             );
 
@@ -269,7 +270,8 @@ class TaskController
         } catch (Exception $exception) {
             $response->getBody()->write(
                 json_encode([
-                    'message' => $exception->getMessage()
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
                 ])
             );
 
