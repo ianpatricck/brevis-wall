@@ -107,4 +107,10 @@ class TaskRepository
         $query = "DELETE FROM tasks WHERE id = ?";
         $this->dao->execute($query, [$id]);
     }
+
+    public function move(int $taskId, int $cardId): void
+    {
+        $query = "UPDATE tasks SET card = ? WHERE id ?";
+        $this->dao->execute($query, [$cardId, $taskId]);
+    }
 }

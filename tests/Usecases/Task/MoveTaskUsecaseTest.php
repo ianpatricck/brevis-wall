@@ -1,0 +1,140 @@
+<?php declare(strict_types=1);
+
+use App\DTO\CreateBoardDTO;
+use App\DTO\CreateCardDTO;
+use App\DTO\CreateTaskDTO;
+use App\Entities\Board;
+use App\Entities\Card;
+use App\Entities\Task;
+use App\Usecases\Board\CreateBoardUsecase;
+use App\Usecases\Board\FindManyBoardUsecase;
+use App\Usecases\Card\CreateCardUsecase;
+use App\Usecases\Card\FindManyCardUsecase;
+use App\Usecases\Task\CreateTaskUsecase;
+use App\Usecases\Task\FindManyTaskUsecase;
+use App\Usecases\Task\MoveTaskUsecase;
+use PHPUnit\Framework\TestCase;
+
+final class MoveTaskUsecaseTest extends TestCase
+{
+    private static PDO $pdo;
+    private static ?Board $board;
+    private static ?Card $card;
+    private static ?Task $task;
+
+    public function setUp(): void
+    {
+        error_reporting(E_ALL);
+    }
+
+    public static function setUpBeforeClass(): void
+    {
+        // Initialize PDO connection
+        self::$pdo = new PDO('sqlite:database.db');
+        self::$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_OBJ);
+
+        // Create board
+        $createBoardContainer = new DI\Container();
+        $createBoardUsecase = $createBoardContainer->get(CreateBoardUsecase::class);
+
+        $createBoardDTO = new CreateBoardDTO(
+            name: 'My test board',
+            description: 'This is a simple test board',
+        );
+
+        $createBoardUsecase->execute($createBoardDTO);
+
+        // Fetch the last board
+        $findManyBoardContainer = new DI\Container();
+        $findManyBoardUsecase = $findManyBoardContainer->get(FindManyBoardUsecase::class);
+
+        $boards = $findManyBoardUsecase->execute();
+        $board = end($boards);
+
+        self::$board = new Board(
+            id: $board->getId(),
+            name: $board->getName(),
+            description: $board->getDescription(),
+            created_at: $board->getCreatedAt(),
+            updated_at: $board->getUpdatedAt(),
+        );
+
+        // Create a card
+        $createCardContainer = new DI\Container();
+        $createCardUsecase = $createCardContainer->get(CreateCardUsecase::class);
+
+        $createCardDTO = new CreateCardDTO(
+            name: 'In development',
+            hex_bgcolor: '#887744',
+            board: self::$board->getId()
+        );
+
+        $createCardUsecase->execute($createCardDTO);
+
+        // Fetch the last card
+        $findManyCardContainer = new DI\Container();
+        $findManyCardUsecase = $findManyCardContainer->get(FindManyCardUsecase::class);
+
+        $cards = $findManyCardUsecase->execute();
+        $card = end($cards);
+
+        self::$card = new Card(
+            id: $card->getId(),
+            name: $card->getName(),
+            hex_bgcolor: $card->getHexBgColor(),
+            board: $card->getBoard(),
+            created_at: $card->getCreatedAt(),
+            updated_at: $card->getUpdatedAt(),
+        );
+
+        // Create a task
+        $taskContainer = new DI\Container();
+        $createTaskUsecase = $taskContainer->get(CreateTaskUsecase::class);
+
+        $taskPayload = new CreateTaskDTO(
+            title: 'first task!',
+            body: 'This is my first task',
+            hex_bgcolor: '#000000',
+            card: self::$card->getId(),
+        );
+
+        $createTaskUsecase->execute($taskPayload);
+
+        // Find the task
+        $findManyTaskUsecase = $taskContainer->get(FindManyTaskUsecase::class);
+        $tasks = $findManyTaskUsecase->execute();
+
+        self::$task = end($tasks);
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        self::$pdo->prepare('DELETE FROM boards')->execute();
+        self::$pdo->prepare('DELETE FROM cards')->execute();
+        self::$pdo->prepare('DELETE FROM tasks')->execute();
+    }
+
+    public function testThrowsATaskNotFoundException(): void
+    {
+        $taskContainer = new DI\Container();
+        $moveTaskUsecase = $taskContainer->get(MoveTaskUsecase::class);
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage("Task could not be found!");
+        $this->expectExceptionCode(404);
+
+        $moveTaskUsecase->execute(taskId: 0, newCardId: self::$card->getId());
+    }
+
+    public function testThrowsACardNotFoundException(): void
+    {
+        $taskContainer = new DI\Container();
+        $moveTaskUsecase = $taskContainer->get(MoveTaskUsecase::class);
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage("Card could not be found!");
+        $this->expectExceptionCode(404);
+
+        $moveTaskUsecase->execute(taskId: self::$task->getId(), newCardId: self::$card->getId() + 5);
+    }
+}
