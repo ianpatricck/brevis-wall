@@ -110,7 +110,7 @@ class TaskRepository
 
     public function move(int $taskId, int $cardId): void
     {
-        $query = "UPDATE tasks SET card = ? WHERE id ?";
+        $query = "UPDATE tasks SET card = ? WHERE id = ?";
         $this->dao->execute($query, [$cardId, $taskId]);
     }
 }
