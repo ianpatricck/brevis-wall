@@ -142,6 +142,7 @@ $app->group("/api", function ($api) use ($appContainer) {
     $api->post("/tasks/create", [$taskController, "create"]);
     $api->put("/tasks/{id}", [$taskController, "update"]);
     $api->delete("/tasks/{id}", [$taskController, "delete"]);
+    $api->patch("/tasks/move/{id}", [$taskController, "move"]);
 
     // Comments
     $api->get("/comments/{id}", [$commentController, "findOne"]);

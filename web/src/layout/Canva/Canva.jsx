@@ -16,10 +16,20 @@ import Task from "@/components/Task/Task";
 import { Button } from "@/components/Button/Button";
 import { ModalContext } from "@/context/ModalContext";
 import { BoardsContext } from "@/context/BoardsContext";
+import { ToastContext } from "@/context/ToastContext";
+import { moveTask } from "@/services/tasks/moveTask";
+import { getBoards } from "@/services/boards/getBoards";
 
 export default function Canva({ board, cards }) {
   const setModal = useContext(ModalContext);
-  const { cardsIndex, cardItems, setCardItems } = useContext(BoardsContext);
+  const {
+    cardsIndex,
+    cardItems,
+    setCardItems,
+    setUpdatedBoards
+  } = useContext(BoardsContext);
+
+  const setToastMessage = useContext(ToastContext);
 
   const [indexes, setIndexes] = useState({});
 
@@ -49,12 +59,36 @@ export default function Canva({ board, cards }) {
 
   }, [cardItems]);
 
+  async function moveTaskPosition(taskId, newCardId) {
+
+    const payload = { newCardId }
+    const response = await moveTask(taskId, payload);
+
+    if (response.status != 200) {
+      setToastMessage(response.message, "DANGER");
+      return;
+    }
+
+    setTimeout(async () => {
+      const boardsResponse = await getBoards();
+      setUpdatedBoards(boardsResponse);
+    }, 1000);
+
+  }
+
   return (
     <DragDropProvider
       onDragOver={(event) => {
         const { source } = event.operation;
         if (source?.type == "column") return;
         setCardItems((cards) => move(cards, event));
+      }}
+
+      onDragEnd={(event) => {
+        if (event.canceled) return;
+        const { target } = event.operation;
+
+        moveTaskPosition(target.id, target.group);
       }}
     >
       <main className="canva">

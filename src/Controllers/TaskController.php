@@ -7,17 +7,20 @@
 namespace App\Controllers;
 
 use App\DTO\CreateTaskDTO;
+use App\DTO\MoveTaskDTO;
 use App\DTO\TaskResponseDTO;
 use App\DTO\UpdateTaskDTO;
 use App\Usecases\Task\CreateTaskUsecase;
 use App\Usecases\Task\DeleteTaskUsecase;
 use App\Usecases\Task\FindManyTaskUsecase;
 use App\Usecases\Task\FindTaskUsecase;
+use App\Usecases\Task\MoveTaskUsecase;
 use App\Usecases\Task\UpdateTaskUsecase;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Exception;
+use Slim\Exception\HttpException;
 
 class TaskController
 {
@@ -27,6 +30,7 @@ class TaskController
         private FindManyTaskUsecase $findManyTaskUsecase,
         private UpdateTaskUsecase $updateTaskUsecase,
         private DeleteTaskUsecase $deleteTaskUsecase,
+        private MoveTaskUsecase $moveTaskUsecase
     ) {}
 
     /*
@@ -329,6 +333,73 @@ class TaskController
                     "message" => $exception->getMessage()
                 ])
             );
+
+            return $response->withStatus($exception->getCode());
+        }
+    }
+
+    /*
+     * Método para mover uma tarefa para outro card
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * return Response
+     */
+
+    #[OA\Patch(
+        path: '/api/tasks/move/{id}',
+        tags: ['Task'],
+        summary: 'Move a task to another card',
+        description: 'This move a task to another card',
+        operationId: 'moveTask',
+        parameters: [
+            new OA\PathParameter(
+                name: 'id',
+                description: 'task id',
+                required: true,
+            ),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'Task was moved successfully'),
+            new OA\Response(response: 400, description: 'Something was wrong'),
+            new OA\Response(response: 404, description: 'Task not found'),
+        ],
+        requestBody: new OA\RequestBody(
+            description: 'move a task',
+            required: true,
+            content: new OA\JsonContent(
+                ref: MoveTaskDTO::class
+            )
+        )
+    )]
+    public function move(Request $request, Response $response, array $args): Response
+    {
+        try {
+            $taskId = (int) $args['id'];
+            $cardId = (int) $request->getParsedBody()["newCardId"];
+            $this->moveTaskUsecase->execute(taskId: $taskId, newCardId: $cardId);
+
+            $response->getBody()->write(
+                json_encode([
+                    "status" => 200,
+                    "message" => "Task was moved successfully"
+                ])
+            );
+
+            return $response->withStatus(200);
+        } catch (Exception $exception) {
+            $response->getBody()->write(
+                json_encode([
+                    "status" => $exception->getCode(),
+                    "message" => $exception->getMessage()
+                ])
+            );
+
+            if (gettype($exception->getCode()) != "int") {
+                return $response->withStatus(500);
+            }
 
             return $response->withStatus($exception->getCode());
         }
