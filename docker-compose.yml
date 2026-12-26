@@ -2,18 +2,17 @@ services:
   app:
     build:
       context: .
+      args:
+        USER_ID: ${UID:-1000}
+        GROUP_ID: ${GID:-1000}
     container_name: "breviswall"
     restart: always
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      - "8000:80"
     volumes:
-      - .:/app
       - caddy_data:/data
       - caddy_config:/config
-    environment:
-        - SERVER_NAME=localhost
+      - ./Caddyfile:/etc/frankenphp/Caddyfile
     tty: true
     networks:
       - breviswall-network
