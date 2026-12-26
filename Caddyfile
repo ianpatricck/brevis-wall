@@ -1,0 +1,27 @@
+{
+    auto_https off
+}
+
+:80 {
+    root * /app/public
+    encode zstd br gzip
+
+    handle_path /assets/* {
+        root * /app/public/dist/assets
+        file_server
+    }
+
+    handle_path /fonts/* {
+        root * /app/public/dist/fonts
+        file_server
+    }
+
+    handle_path /images/* {
+        root * /app/public/dist/images
+        file_server
+    }
+
+    handle {
+        php_server
+    }
+}
