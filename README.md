@@ -1,41 +1,41 @@
-![Markdown Logo](web/public/images/logo.svg)
+<p align="center">
+  <img src="web/public/images/logo.svg" alt="BrevisWall Logo" width="200">
+</p>
 
-# 🏷️ BrevisWall 
+_BrevisWall_ is a simple and intuitive Kanban task management application designed to help individuals and teams organize their workflow, manage tasks, and track progress efficiently.
 
-A simple and quick idea I had to manage tasks, this isn’t a serious project with robust business rules. However, it can be an excellent aid for those who appreciate simplicity and organization.
+Inspired by the Kanban methodology, BrevisWall provides a visual workspace where tasks can be organized into boards and cards, making it easier to prioritize activities, monitor progress, and maintain productivity.
 
-> This repository is currently still under development (I don’t have much free time, sorry 😔).
+## 🛠️ Technologies & Frameworks
 
-### Clone repository
+- 🐘 __PHP__ – Server-side programming language.
+- 🚀 __Slim Framework__ – Lightweight PHP framework for building REST APIs.
+- 🗄️ __SQLite__ – Lightweight relational database.
+- ⚡ __FrankenPHP__ – Modern PHP application server.
+- ⚛️ __Preact__ – Lightweight JavaScript library for building user interfaces.
+- ⚡ __Vite__ – Modern frontend build tool and development server.
+- 🐳 __Docker__ – Containerization platform for application deployment and environment management.
+
+## 🔥 Getting started 
 
 ```bash
-$ git clone https://github.com/ianpatricck/breviswall
+$ git clone https://github.com/ianpatricck/brevis-wall
+$ cd brevis-wall
+$ cp .env.example .env 
+$ npm install
+$ npm run build
 ```
 
-## 🔥 Running application
-
-```bash
-$ cp ./api/.env.example ./api/.env 
-```
-
-My recommendation is that you initialize this application using Docker. This way, you avoid version and compatibility issues with the required dependencies and requirements.
-
-### 🐋 Docker
+My recommendation is that you initialize this application using docker 🐋. This way, you avoid version and compatibility issues with the required dependencies and requirements.
 
 ```bash
 $ docker compose up -d
 ```
 
-Access the platform:
-
-- 🤖 API:  [https://localhost/api](https://localhost/api).
-- 🌐 Web: [https://localhost:3000](https://localhost:3000/) 
-
-### 🧪 Execute tests (PHPUnit)
+Create the database tables by running the following command:
 
 ```bash
-$ docker exec breviswall-api composer db:migrate
-$ docker exec breviswall-api composer test 
+$ docker exec breviswall composer db:migrate
 ```
 
-Test execution will delete all rows in `database.db` file.
+🌐 Access the platform (local): [http://localhost:8000](http://localhost:8000/)
