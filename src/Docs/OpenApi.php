@@ -16,7 +16,7 @@ use OpenApi\Attributes as OA;
     ),
     servers: [
         new OA\Server(
-            url: 'https://localhost',
+            url: 'http://localhost:8000',
             description: 'BrevisWall API development environment'
         )
     ],
